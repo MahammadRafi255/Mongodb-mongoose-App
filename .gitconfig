@@ -1,0 +1,7 @@
+[user]
+	name = Maneesh
+	email = maneeshbhagavath2@gmail.com
+[alias]
+	s = commit -m
+[credential]
+	username = Maneeshbhagavath
