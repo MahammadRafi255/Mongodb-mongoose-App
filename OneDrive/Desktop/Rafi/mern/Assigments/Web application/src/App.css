@@ -1,0 +1,14 @@
+p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  margin-left: 20px;
+}
+
+.bold {
+  font-weight: bold;
+}

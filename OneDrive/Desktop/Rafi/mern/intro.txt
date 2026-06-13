@@ -1,0 +1,860 @@
+#Introduction to React.js#
+    React.js is a javascript library used to build Interfaces(UI)
+
+It was developed by Meta.
+Mainly used for
+        1.Single page Applictions (spa)
+        2.Dynamic Website
+        3.Dashboard Applictions
+        4.Real-Time Applictions
+
+=>Advantages:
+    1.Component based architecture :
+        React divides UI into Re-usable Components.
+        EX:
+            1.Navbar
+            2.Footer
+            3.Sidebar
+            4.Login Form
+
+    2.Fast Rendering :
+        React uses:
+            Virtual DOM(Document Object Model)
+            insted of uploading the whole page
+                *React update only changed elements.
+                *Improves performance
+
+    3.Reusable Code :
+        One Component can be reused in many pages
+        EX:
+            <Button />
+        used in :
+            1.Login
+            2.Register
+            3.Dashboard
+            4.Payment page
+
+    4.Easy State Management :
+        React provide hooks and State handling
+
+    5.Huge Cummunity Support :
+        Larger ECO-System 
+                1.libraryies
+                2.Tools
+                3.Documentation
+                4.Jobs
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+## Components in React.js ##
+
+    What is a Component ?
+    (A) Component is a Reusable block of UI.
+    EX:
+        1.Header
+        2.Sidebar
+        3.Login Form
+        4.Product card
+
+## Types of Components ##
+
+    1.Functional Component
+            Modern and most used.
+
+        JSX : javascript XML
+
+            function welcome(){
+                return(
+                    <h1>Welcome to MERN STACK</h1>
+                );
+            }
+
+    2.Class Component
+        It is a Older Method.
+
+        EX:
+            import react,{Component} form react;
+            
+            class Welcome extend Component{
+                render(){
+                    return <h1>Welcome to MERN STACK</h1>
+                }
+            }
+            extend default Welcome;
+ 
+==> Advantages(Components):
+|------------------|--------------------------|
+|    Advantages    |      Description         |
+|------------------|--------------------------|
+|   Reusable       |     Use multiple times   |
+|   Maintainable   |     Easy to Debug        |
+|   Modular        |     Separate Logic       |
+|   Scalable       |     Larger Applictions   |
+|------------------|--------------------------|
+
+Example : E-Commerce Website
+        Components
+            Navbar, Product card, Cart, Footer, Sidebar....ect
+
+------------------------------------------------------------------------------------------------------------------------------------
+
+Simple project ideas :
+
+scr/-
+ |-Components/
+ |  |--Navbar.jsx
+ |  |--Footer.jsx
+ |  |--Product card.jsx
+ |
+ |-Pages/
+ |  |--Home.jsx
+ |  |--Login.jsx
+ 
+ function Studentcard(){
+    return(
+        <div>
+        <h1>MERN STACK</h1>
+        <p>>MERN STACK Developed</p>
+        </div>
+    );
+ }
+
+---------------------------------------------------------------------------------------------------------------------
+
+## Props ##
+    1.What are Props ?                                                 (TO)
+    (A) Props means properties used to pass the data parent Component -----> child Component.
+    
+    2.Why props ?
+    (A) Props make Component.
+            1.Dynamic Component
+            2.Reusable Component
+            3.Flexible Component
+    EX:
+           : Parent Component :
+        import student form './student';
+
+        function App(){
+            return(
+                <student name = "Rafi", Course = "MERN" />
+            );
+        }
+
+            : Child Component :
+        
+        function Student(){
+            return(
+                <h1>{Props.name}</h1>
+                <p>{Props.Course}</p>
+            );
+        }
+        export default Student;
+
+        * Destructuring props *
+        function Student{(name.Course)}{
+            return(
+                <h1>{name}</h1>
+                <p>{Course}</p>
+            );
+        }
+        
+==> Advantages:
+|------------------------|--------------------------------------|
+|        Advantages      |       Description                    |
+|------------------------|--------------------------------------|
+|        Reusablility    |   same Component multiple data       |
+|        Dynamic UI      |   Data Changes Automatically         |
+|        Clean Code      |   Better readability                 |
+|------------------------|--------------------------------------|
+
+EX:
+    one Component many Products.
+        Product card:
+            <Product name = "Laptop ,price = "50000" />
+            <Product name = "Phone ,price = "20000" />
+
+Assigment Question - 1
+Employee Details Card
+	Employee Image
+	Department
+	Salary
+	Experience
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+### State in React.js ###
+    What is State ?
+    (A) State stores Dynamic data inside a Component.
+
+EX:
+    Count value
+    user input
+    login status
+    cart items
+
+    Why state ?
+        without state ?
+            * UI cannot Change Dynamically.
+        state make interactive
+    
+    How it works ?
+        const[Count, setCount] = useState(0);
+
+        * Count         --->     current state (state varible)
+        * setCount      --->     update function (set state varible)
+        * 0             --->     initial value
+
+        Advantages of state :
+|----------------------------------|-------------------------|
+|          Advantages              |    Description          |
+|----------------------------------|-------------------------|
+|        Dynamic UI                |     Real Time updates   |
+|     Interactive Applictions      |     User interaction    |  
+|       Easy Data handling         |     Store value         |
+|----------------------------------|-------------------------|
+
+---------------------------------------------------------------------------------------------------
+## Event handling in react.js ##
+    handling user action:
+        1.Click
+        2.submit
+        3.hover
+        4.keyboard input
+
+    Common Event
+
+|-----------------------------------------------------------|
+|       Event                                               |
+|           onclick()       -       Button Clicks           |
+|           onchange()      -       input change            |
+|           onsubmit()      -       form submit             |
+|           on mouseover    -       hover                   |
+|           onkeydown       -       keyboard press          |
+|-----------------------------------------------------------|
+Mini project
+
+==> Feedback Form
+Features:
+        user enters Feedback
+        submit Button
+        display Feedback
+
+==> Login form
+Event handle:
+            username input
+            password input
+            form submit
+
+-------------------------------------------------------------------------------------------------------------------
+
+## react hooks ##
+    1.What are hooks ?
+        hooks allows function Component to :
+            : manage state
+            : handle lifecycle
+            : access DOM
+        without class Components. 
+Types coverd:
+    1.useState
+    2.useEffect
+    3.useRef
+
+useEffect Hook :
+        What is useEffect ?
+            => used for :
+                : API calls
+                : Fetching Data
+                : Timers
+                : Lifecycle Method
+
+syntax:
+    useEffect(() => {
+
+    },[]);
+
+import {useEffect} from 'react';
+
+function demo(){
+    useEffect(() => {
+        console.log("Component loaded");
+    },[]);
+    return <h1>Hello</h1>;
+}
+
+Dependency Array:
+|------------------------------|----------------------------------------------|
+|   Dependency                 |            Behaviour                         |
+|------------------------------|----------------------------------------------|
+|       []                     |            run once                          |
+|     [value]                  |            run when value changed            |
+|   No Dependency              |            run Every Render                  |
+|------------------------------|----------------------------------------------|
+
+Api fetch EX:
+    demo DATA URL : (https://jsonplaceholder.typicode.com/users)
+
+    [{
+        "name" : "RAFI",
+        "First name": "sk"
+    }]
+
+----------------------------------------------------------------------------------------------------------
+Assigment 2 :
+react router
+project : multi page Website
+objective
+
+learn :
+        routing
+        navigation 
+
+        scr/
+        |---pages/
+        |   |--home.jsx
+        |   |--about.jsx
+        |   |--contact.jsx
+
+----------------------------------------------------------------------------------------------------------------------
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser (in npm command not working in powershell)
+
+npm install react-router-dom
+
+                                Assigment problem-statement
+
+Modern project teams often struggle with fragmented communication, inefficient task management,
+and a lack of real-time visibility into project progress. Existing project management tools
+lack seamless real-time collaboration features and intelligent automation capabilities that
+enhance productivity. There is a clear demand for a dynamic, real-time collaborative platform
+that facilitates efficient task organisation and communication while leveraging AI to automate
+routine tasks, provide intelligent suggestions, and predict potential project 
+bottlenecks — improving overall project delivery and team synergy.
+------------------------------------------------------------------------------------------------------------------------
+
+React Router (Advanced)
+    What is React Router ?
+        React Router allows navigation between pages in a single page Appliction(SPA) without refreshing the browser
+
+    Why React Router ?
+        Without react router    
+            *Entire page re-loads
+        with react router :
+            *Smooth navigation
+            *Better performance
+            *Better user experience
+        npm install react-router-dom
+------------------------------------------------------------------------------------------------------------------------------
+
+    src/
+│
+├── pages/
+│   ├── Home.jsx
+│   ├── About.jsx
+│   ├── Contact.jsx
+│   ├── Dashboard.jsx
+│
+├── components/
+│   ├── Navbar.jsx
+│
+├── App.jsx
+
+Advantages of React Router 
+
+|--------------------------|---------------------------|   
+|    Fast navigation       |     No Refresh            |
+|    Better UX             |     Smooth Pages          |
+|    Dynamic URLs          |     Flexible Routers      |
+|    Protected Pages       |     Security              |
+|--------------------------|---------------------------|
+
+State Management 
+    What is state managament ?
+        Managing and Sharing data between Components.
+        EX:
+            user login 
+            shopping cart
+            themes Mode
+            notifications
+    problems without state management
+       passing props deeply
+        ex : App -> parent -> child -> subchild
+
+        This is called prop Drilling
+    solution : 
+        Context API
+        Redux
+--------------------------------------------------------------------------------
+React Context API        
+    used to share the data globally without passing props manually.
+
+    Real world Example :
+        Appliction :
+        |----------------------|-----------------|
+        |       E-commerce     |    cart         |
+        |       Banking        |    user Info    |
+        |       Dashboard      |    themes       |
+        |       Social Media   |    Login state  |
+        |----------------------|-----------------|
+
+    Contact API Flow
+        Provider -> Components -> Consumer
+
+    ADVANTAGES OF CONTEXT API :
+
+        |--------------------------|-------------------------------|
+        |   Avoid Prop Drilling    |        Cleaner code           |
+        |   Global State           |        SHared data            |
+        |   Easy to Use            |       Beginner friendly       |
+        |--------------------------|-------------------------------|
+
+Limitations of Context API
+
+Large apps               =     Hard to manage
+Frequent updates         =     Perfromance issue
+
+--------------------------------------------------------------------------------
+10.REDUX
+    Redux is a Pridictable state Management library for Large Application
+
+why Redux :
+    Applications Becaome Large
+    May components shared Data
+
+ Redux Flow :
+    Component -> Action -> Reducer -> Store -> UI Update            
+
+Redux installation:
+    npm install redux react-redux @reduxjs/toolkit
+
+    src/
+
+|
+|---redux/
+|   |--Store.js
+|   |--CounterSlice.js
+
+
+Assigment :
+    Create :
+    redux counter apps
+    themes managament
+
+    diff b/w Context API vs Redux
+
+-------------------------------------------------------------------------------------
+11. Socket.io (Real-Time communication)
+    Socket.io enables:
+        Real-Time communication
+        between
+        * Client
+        * Server
+
+    backend:
+        npm install socket.io
+    frontend:
+        npm install socket.io-client
+    socket.io Architecture
+        client <-> server
+
+    |-----------------------|                       
+    |        user - A       |
+    |           |           |
+    |   Frontend (react)    |
+    |           |           |
+    |   socket.io (Client)  |
+    |           |           |
+    |   socket.io (server)  |
+    |           |           |
+    |   socket.io (Client)  |
+    |           |           |
+    |   frontend (react)    |
+    |           |           |
+    |      User - B         |
+    |-----------------------|
+
+Backed folder
+    npm init -y
+    npm install express socket.io
+    npm install express socket.io cors
+
+frontend folder
+    open client project floder and run this commands (cd client)
+        npm create vite@latest client
+        npm install
+        npm install socket.io-client
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+=> Node Js:
+    open-source, cross platform javascript runtime environment that allows developers to execute javascript code outside the browser
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+=> Express Js:
+    What is Express Js
+        express js is a lightweight web framework for Node.js that helps us build:
+        REST API'S
+        Backend Servers
+        Authentication System
+        Real-time Application
+        Full stack Application
+
+express.js ia backend framework most commonly used with NOde.js in  MERN Stack. 
+
+core Architecture and Lifecycle
+
+[Client Request]--> [Middleware 1]--> [Middleware 2] -->[Route Handler]-->[Client Response]
+
+without Express :
+ const http = require("http");
+ const server = http.createServer((req,res) => {
+    res.send("Hello world");
+ });
+ server.listen(5000);
+
+ with Express :
+    const http = require("http");
+
+    const app = express();
+
+    app.get("/",(req,res) => {
+        res.send("Hello World");
+    });
+    server.listen(5000);
+
+    express make backend development much easier
+
+why Express js ?
+    Advantage :
+        Simple Routing
+            app.get("/")
+            app.post("/")
+            app.put("/")
+            app.delete("/")
+
+        Middleware
+            Authentication
+            Logging
+            Validation
+            Error Handling
+
+        REST API development
+            Perfect for :
+                React Frontend
+                Mobile Application
+                Third- Party Integrations
+
+         Fast development
+            less code
+            Mpre functionality
+
+HTTP Methods
+|---------------|-----------------|
+|   GET         |   Fetch Data    |
+|   POST        |   Insert Data   |
+|   PUT         |   Update Data   |
+|   DELETE      |   Delete Data   |
+|---------------|-----------------|
+
+Get Request
+    Get Request 
+        app.get("/students",(res,req) =>{
+            res.send(("Student List"));
+        });
+
+        app.post("/students",(res,req) =>{
+            res.send(("Student Added"));
+        });
+
+        app.put("/students",(res,req) =>{
+            res.send(("Student Updated"));
+        });
+
+        app.delete("/students",(res,req) =>{
+            res.send(("Student Deleted"));
+        });
+
+---------------------------------------------------------------------------------------------------
+// Sending JSON Response
+
+// Route Parameters
+
+    app.get("/student/:id",(req,res) =>{
+        res.send(req.params.id)
+    });
+
+        Common codes :
+            200     succses
+            201     Created
+            400     Bad Request
+            401     Unauthorized
+            404     Not Found
+            500     Server error
+
+----------------------------------------------------------------------------------------------
+JWT(JSON WEB TOKEN) :
+                username : Rafi 
+                password : 123456789
+                    if credentials are correct
+                        User Authenticated ✔
+                    if credentials are wrong
+                        Authenticated Failed ✘
+Authentication :
+        Authorization determines what an Authenticate user can access
+
+        Admin :
+            |--Add user
+            |--Delete user
+            |--View Report
+
+        Student :
+            |--View Profile
+            |--View Course
+
+    Authentication = who are you ?
+    Authorization = What can you Access ?
+
+---------------------------------------------------------------------------------------------
+JWT
+JSON Web Token
+    It is secure Token generated by the Server Login
+
+Why JWT ?
+    without JWT
+        user logs in
+        server remembers Session
+        need Session storage
+    With JWT
+        user logs in
+        server Creates Token 
+        Client stores Token
+        client send Token With Request
+
+    
+JWT Structure
+    JWT Contains 3 parts:
+        
+    |-----------------------------------|
+    | HEADER --> PAYLOAD --> SIGNATURE  |
+    |-----------------------------------|    
+        HEADER.PAYLOAD.SIGNATURE
+           xxxxx.yyyyy.zzzzz
+    |-----------------------------------|
+    |   xxxxx ----> yyyyy ----> zzzzz   |
+    |-----------------------------------|  
+       
+    
+    HEADER :
+
+        Contains Algorithmm information :
+        {
+            "alg": "HS256",
+            "typ": "JWT"
+        }
+    
+    PAYLOAD :
+
+        {
+            "id":101,
+            "username": "Rafi"
+        }
+
+    SIGNATURE :
+
+        header
+          +
+        payload
+          +
+        secret Key
+
+    used to verify token authenticity
+
+       
+              User
+               |
+               |
+               | Login
+               ▼
+            Server
+               |
+               | 
+               | Verify Credentials
+               ▼
+            Generate JWT
+               |
+               |
+               ▼
+            Send Token
+               |
+               |
+               ▼
+            Browser Stores Token
+               |
+               |
+               ▼
+            Future Requests
+               |
+               |   
+               | Token Attached
+               ▼
+            Server Verifies Token
+               |
+               |
+               ▼       
+            Access Granted
+
+----------------------------------------------------------------------------------------
+JWT Installation
+        npm init -y 
+
+        install dependecies :
+            npm install express jsonwebtoken bcryptjs cors
+        
+        project-structure 
+            JWT Project
+            | 
+            |-- middleware
+            |   |_authMiddleware.js
+            |
+            |-- routes 
+            |   |_authRoutes.js
+            |
+            |--controllers
+            |   |_authControllers.js
+            |
+            |--Server.js
+            |
+            |_Package.json
+
+------------------------------------------------------------------------------------
+
+MongoDB with Mongoose (CRUD + Indexing + Aggregation):
+
+What is MongoDB ?
+    MongoDB is a NoSQL database insted of sorting data in rows and columns like MYSQL.
+
+    MongoDB stores data in 1.Database ,2.Collection , 3.Document.
+    Example: 
+    {
+        "_id":"123",
+        "name":"Rafi"
+        "Age":22,
+        ""Course":"MERN"
+    }
+
+
+        SQL                             MongoDB
+   
+    Database                        Database
+    it can stored in tables         It can stored in Collection
+    rows                            Document
+    columns                         Field
+
+    What is Monogoose ?
+            Mongoose is an ODM(Object Data Modeling) library 
+
+        it helps :
+            - To create schema 
+            - Validation Data
+            - Perform CRUD operations
+            - Create Relationships
+            - Use Aggregations
+    
+    How to install Monogoose
+            installation : npm install mongoose
+
+    MongoDB
+        models
+            Student.js
+        server.js
+
+        Schema : Blueprint of MonogoDB Document
+
+            Find()      - Returns Array           
+            FindOne()   - Return Single Object
+
+            Indexing
+                What is index ?
+                    Index improve search performance.
+                without index 
+                10 records -> search 10
+                1000 records -> search 1000
+                100000 records -> search 100000
+                
+                with index
+                search become much faster
+
+                by creating index: modyfy schema
+
+                    const studentSchema = new mongoose.Schema({
+                        name:String,
+                        request:true,
+                        index:true
+                    },
+                    age:Number,
+                    course:String
+                    });
+            Unique Index:
+                Email should not repeat
+
+                email:{
+                    type:String,
+                    unique:true
+                }
+
+            Compound Index:
+            studentSchema.index{(
+                name:1,
+                course:1
+
+            )};
+            1 = Ascending 
+           -1 = Descending
+
+        Searching Indexing Data :
+            const student = await Student.find({
+                name:"Rafi"
+            });
+
+        Aggregation:
+            Aggregation used for :
+                Count
+                Sum
+                Average
+                Group
+                Sort
+                Filter
+
+                Similer to SQL
+                    GROUP BT 
+                    COUNT 
+                    SUM 
+                    AVG
+
+
+            MongoDB-Mongoose-App
+            |
+            |--config
+            |   |__db.js
+            |
+            |--models
+            |   |__Counter.js
+            |   |__Employee.js
+            |
+            |--controller
+            |   |__employeeController.js
+            |
+            |--routes
+            |   |__employeeRoutes.js
+            |
+            |--Server.js
+            |
+            |--Package.json
+            |
+            |--.env
+
+npm init -y
+
+npm install express mongoose dotenv
+
+npm install node --save-dev
+
+npm install dotenv
+
